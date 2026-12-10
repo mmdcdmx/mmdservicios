@@ -34,13 +34,18 @@ for i, rv in enumerate(data.get("reviews", []), 1):
     texto = ((rv.get("text") or rv.get("originalText") or {}).get("text") or "").strip()
     if not texto:
         continue
-    autor = (rv.get("authorAttribution") or {}).get("displayName") or "Cliente de Google"
+    atrib = rv.get("authorAttribution") or {}
+    autor = atrib.get("displayName") or "Cliente de Google"
+    foto = atrib.get("photoUri") or ""
+    if foto.startswith("//"):
+        foto = "https:" + foto
     iniciales = "".join(p[0] for p in autor.split()[:2]).upper() or "G"
     reviews.append({
         "id": i, "author": autor, "initials": iniciales,
         "rating": int(rv.get("rating", 5)),
         "date": rv.get("relativePublishTimeDescription", ""),
         "date_iso": (rv.get("publishTime") or "")[:7],
+        "photo": foto, "author_url": atrib.get("uri") or "",
         "service": "", "text": texto, "verified": True, "source": "Google Reviews",
     })
 
