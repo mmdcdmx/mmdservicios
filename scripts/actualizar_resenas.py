@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
 """Actualiza reviews.json con las reseñas de Google (Places API New).
 Variables de entorno (secretos del repositorio):
-  GOOGLE_PLACES_API_KEY  y  GOOGLE_PLACE_ID
+  GOOGLE_PLACES_API_KEY  (obligatorio)  y  GOOGLE_PLACE_ID (opcional: si falta se usa el de reviews.json)
 Si faltan o la consulta falla, NO modifica nada (el sitio conserva las reseñas actuales)."""
 import json, os, sys, urllib.request, urllib.error, datetime
 
 KEY = os.environ.get("GOOGLE_PLACES_API_KEY", "").strip()
 PID = os.environ.get("GOOGLE_PLACE_ID", "").strip()
+if not PID:
+    try:
+        with open("reviews.json", encoding="utf-8") as _f:
+            PID = (json.load(_f).get("_google_place_id") or "").strip()
+    except Exception:
+        PID = ""
 if not KEY or not PID:
-    print("Faltan GOOGLE_PLACES_API_KEY o GOOGLE_PLACE_ID: no se cambia nada.")
+    print("Faltan GOOGLE_PLACES_API_KEY o el Place ID: no se cambia nada.")
     sys.exit(0)
 
 url = f"https://places.googleapis.com/v1/places/{PID}?languageCode=es"

@@ -9,37 +9,12 @@ var CODIGOS_VALIDOS = [
   'MMD-DEMO'
 ];
 
-var RESENAS_APROBADAS = [
-  {
-    ini:'DM', nombre:'Dr. Marco A.',
-    fecha:'Mayo 2026', servicio:'Mantenimiento preventivo',
-    estrellas:5,
-    texto:'Excelente servicio. Llegaron puntual, diagnosticaron el problema de mi sillón en minutos y lo dejaron como nuevo. Los recomiendo ampliamente.'
-  },
-  {
-    ini:'DL', nombre:'Dra. Laura P.',
-    fecha:'Marzo 2026', servicio:'Compra de equipo',
-    estrellas:5,
-    texto:'Compré mi autoclave con ellos. Me explicaron todo, el envío llegó perfecto y la garantía directa me da mucha tranquilidad. Excelente atención.'
-  },
-  {
-    ini:'CR', nombre:'C. Ramírez',
-    fecha:'Febrero 2026', servicio:'Reparación correctiva',
-    estrellas:5,
-    texto:'Mi lámpara falló a mitad de jornada. Los llamé y al día siguiente ya estaba reparada. Precio justo y atención inmediata. ¡Muy recomendados!'
-  },
-  {
-    ini:'SC', nombre:'S. Cerón',
-    fecha:'Abril 2026', servicio:'Mantenimiento preventivo',
-    estrellas:5,
-    texto:'Muy buen servicio, el técnico llegó a tiempo y dejó mi equipo funcionando perfectamente. Sin duda los volvería a contratar.'
-  }
-];
+var RESENAS_APROBADAS = []; // Las reseñas reales vienen de Google (reviews.json)
 
 // Esta función renderiza las reseñas aprobadas en la página
 function renderResenas() {
   var lista = document.getElementById('resenas-lista');
-  if (!lista) return;
+  if (!lista || !RESENAS_APROBADAS.length) return;
   lista.innerHTML = '';
   RESENAS_APROBADAS.forEach(function(r) {
     var estrs = '';
