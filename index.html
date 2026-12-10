@@ -575,6 +575,36 @@ footer span{color:var(--vmd)}
   .sec{padding-left:16px;padding-right:16px}
 }
 
+/* ===== v11 resumen, puntos, leer más ===== */
+.rcar{padding-top:18px!important}
+.rsum{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;background:linear-gradient(135deg,#042C53,#0C447C);color:#fff;border-radius:20px;padding:22px 28px;margin:8px auto 4px;max-width:560px;box-shadow:0 14px 34px rgba(4,44,83,.25)}
+.rsum[hidden]{display:none}
+.rsum-n{font:400 64px/1 'Bebas Neue',sans-serif;letter-spacing:2px}
+.rsum-m{display:flex;flex-direction:column;gap:4px}
+.rstars{font-size:28px;letter-spacing:3px;line-height:1;background:linear-gradient(90deg,#FFC21A var(--p,100%),rgba(255,255,255,.28) var(--p,100%));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.rsum-t{font-size:13px;color:#cfe3f7}
+.rsum-g{background:#fff;border-radius:50%;padding:7px;box-sizing:content-box}
+.rdots{display:flex;justify-content:center;gap:8px;margin:2px 0 10px;flex-wrap:wrap}
+.rdots button{width:9px;height:9px;border-radius:50%;border:0;background:#C9D6E6;padding:0;cursor:pointer;transition:all .25s}
+.rdots button.on{width:26px;border-radius:6px;background:#185FA5}
+.rcc p{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.rcc p.open{-webkit-line-clamp:unset;overflow:visible}
+.rmore{align-self:flex-start;background:none;border:0;padding:0;color:#185FA5;font:600 13px 'DM Sans',sans-serif;cursor:pointer}
+.rcc.feat{border-color:#185FA5!important;box-shadow:0 12px 30px rgba(24,95,165,.22)}
+.fbadge{position:absolute;top:-11px;left:18px;background:#185FA5;color:#fff;font:700 11px 'DM Sans',sans-serif;letter-spacing:.5px;padding:4px 10px;border-radius:999px}
+@media(max-width:640px){.rsum{padding:16px 14px;gap:10px;flex-wrap:nowrap}.rsum-n{font-size:46px}.rstars{font-size:20px;letter-spacing:2px}.rsum-t{font-size:11.5px;line-height:1.3}.rsum-g{width:26px;height:26px;padding:5px;flex:none}}
+/* ===== v10 reseñas ===== */
+@media(min-width:641px){.rcar-wrap{padding:0 26px}.rcar-b.prev{left:-6px}.rcar-b.next{right:-6px}}
+.rcc,.rb-c{position:relative}
+.rcc{background:#fff!important;border:1px solid #DCE6F2!important;box-shadow:0 8px 24px rgba(4,44,83,.08);transition:transform .25s,box-shadow .25s}
+.rcc:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(4,44,83,.16)}
+.rcc .qm,.rb-c .qm{position:absolute;top:6px;right:16px;font:700 64px/1 Georgia,serif;color:#185FA5;opacity:.12;pointer-events:none}
+.rcc p,.rb-c p{font-size:14px}
+.rcc .av,.rb-c .av{position:relative;width:44px;height:44px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#185FA5,#0C447C);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 0 0 2px #fff,0 0 0 3px #B5D4F4}
+.rcc .av img,.rb-c .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rcc .who,.rb-c .who{min-width:0}
+.rcc .nm,.rb-c .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rcc .g,.rb-c .g{margin-left:auto;flex:none}
 /* v9 menú compacto en tablet */
 @media(min-width:641px) and (max-width:1000px){nav{padding:0 18px}.nlinks{display:none}.nlinks.open{display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:var(--azdr);padding:16px;gap:4px;z-index:199;box-shadow:0 8px 24px rgba(0,0,0,.3);max-height:calc(100vh - 64px);overflow-y:auto}.nlinks.open a{padding:12px 16px;border-radius:8px;font-size:15px}.nmb{display:flex}}
 /* ===== v8 ===== */
@@ -875,6 +905,11 @@ button.bh2:hover{background:rgba(255,255,255,.12)}
     </div>
   </div>
 </div>
+    <div class="rsum" id="rsum" hidden>
+      <div class="rsum-n" id="rsum-n"></div>
+      <div class="rsum-m"><span class="rstars" id="rsum-s" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><div class="rsum-t" id="rsum-t"></div></div>
+      <svg class="rsum-g" viewBox="0 0 48 48" width="34" height="34" aria-label="Google" role="img"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+    </div>
     <div class="rcar-wrap">
       <button class="rcar-b prev" type="button" aria-label="Opiniones anteriores">&#8249;</button>
       <div class="rcar" id="resenas-lista" tabindex="0" aria-label="Opiniones de clientes en Google">
@@ -882,6 +917,7 @@ button.bh2:hover{background:rgba(255,255,255,.12)}
       </div>
       <button class="rcar-b next" type="button" aria-label="Opiniones siguientes">&#8250;</button>
     </div>
+    <div class="rdots" id="rdots"></div>
     <div id="google-link" style="text-align:center;margin:6px 0 4px"></div>
     <div style="text-align:center;margin-top:18px">
       <p style="font-size:13px;color:var(--txs);margin-bottom:12px">¿Ya eres cliente MMD? Tu opinión ayuda a otros doctores a decidir.</p>
@@ -1729,18 +1765,33 @@ renderCat();
 // ===== Reseñas: se leen de reviews.json (lo actualiza GitHub Actions) =====
 (function(){
   function esc(s){var d=document.createElement('div');d.textContent=(s==null?'':String(s));return d.innerHTML}
+  function avh(r){var ini=esc(r.initials||(r.author||'?').slice(0,2).toUpperCase()),p=String(r.photo||'');
+    if(/^https:\/\/[a-z0-9-]+\.googleusercontent\.com\//i.test(p)||/^data:image\//i.test(p))
+      return '<div class="av"><span class="ai">'+ini+'</span><img src="'+esc(p)+'" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()"></div>';
+    return '<div class="av"><span class="ai">'+ini+'</span></div>'}
+  var GLOGO='<svg class="g" viewBox="0 0 48 48" width="22" height="22" aria-label="Google" role="img"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';
+  function rcard(r,cls){var n=Math.max(0,Math.min(5,parseInt(r.rating,10)||5)),st='';for(var i=0;i<5;i++)st+=i<n?'&#9733;':'&#9734;';
+    return '<div class="qm" aria-hidden="true">&ldquo;</div><div class="st" aria-label="'+n+' de 5 estrellas">'+st+'</div><p>'+esc(r.text)+'</p><div class="au">'+avh(r)+'<div class="who"><div class="nm">'+esc(r.author)+'</div><div class="dt">'+esc(r.date)+'</div></div>'+GLOGO+'</div>'}
   function render(data){
     var lista=document.getElementById('resenas-lista');
     if(!lista||!data||!data.reviews||!data.reviews.length)return;
     lista.innerHTML='';
+    var feat=null;
+    if(data.reviews.length>=3){data.reviews.forEach(function(r){if((parseInt(r.rating,10)||0)>=5&&(!feat||String(r.text).length>String(feat.text).length))feat=r})}
     data.reviews.forEach(function(r){
-      var n=Math.max(0,Math.min(5,parseInt(r.rating,10)||5)),st='';
-      for(var i=0;i<5;i++)st+=i<n?'&#9733;':'&#9734;';
       var card=document.createElement('div');card.className='rcc';
-      card.innerHTML='<div class="st">'+st+'</div><p>"'+esc(r.text)+'"</p><div class="au"><div class="av">'+esc(r.initials||(r.author||'?').slice(0,2).toUpperCase())+'</div><div><div class="nm">'+esc(r.author)+'</div><div class="dt">'+esc(r.date)+'</div></div><span class="g">G</span></div>';
+      card.innerHTML=rcard(r);
+      if(r===feat){card.classList.add('feat');card.insertAdjacentHTML('afterbegin','<span class="fbadge">Destacada</span>')}
       lista.appendChild(card);
     });
     var wrap=lista.parentNode;wrap.classList.add('has');
+    // "Leer más" solo donde el texto se corta
+    setTimeout(function(){lista.querySelectorAll('.rcc').forEach(function(c){var p=c.querySelector('p');if(p&&p.scrollHeight>p.clientHeight+2){var bt=document.createElement('button');bt.type='button';bt.className='rmore';bt.textContent='Leer más';bt.onclick=function(){var o=p.classList.toggle('open');bt.textContent=o?'Leer menos':'Leer más'};p.insertAdjacentElement('afterend',bt)}})},60);
+    // puntos de página
+    var dots=document.getElementById('rdots');
+    if(dots){dots.innerHTML='';var cs=lista.querySelectorAll('.rcc');cs.forEach(function(c,i){var d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Opinión '+(i+1));d.onclick=function(){lista.scrollTo({left:c.offsetLeft-lista.offsetLeft-4})};dots.appendChild(d)});
+      var upd=function(){var cs2=lista.querySelectorAll('.rcc'),best=0,bd=1e9;cs2.forEach(function(c,i){var dd=Math.abs(c.offsetLeft-lista.offsetLeft-4-lista.scrollLeft);if(dd<bd){bd=dd;best=i}});dots.querySelectorAll('button').forEach(function(d,i){d.classList.toggle('on',i===best)})};
+      lista.addEventListener('scroll',function(){clearTimeout(lista._t);lista._t=setTimeout(upd,60)});upd()}
     var step=function(d){var c=lista.querySelector('.rcc');if(!c)return;var w=c.offsetWidth+16;
       if(d>0&&lista.scrollLeft+lista.clientWidth>=lista.scrollWidth-8)lista.scrollTo({left:0});else lista.scrollBy({left:d*w})};
     wrap.querySelector('.prev').onclick=function(){step(-1)};wrap.querySelector('.next').onclick=function(){step(1)};
@@ -1751,7 +1802,11 @@ renderCat();
       setInterval(function(){if(!paused&&document.getElementById('p-opiniones').classList.contains('on'))step(1)},5000);
     }
     var ag=data.aggregate||{};
-    var bx=document.getElementById('google-rating-box');if(bx&&ag.rating)bx.style.display='inline-flex';
+    var rs=document.getElementById('rsum');
+    if(rs&&ag.rating){var rt=Math.max(0,Math.min(5,Number(ag.rating)||0));document.getElementById('rsum-n').textContent=rt.toFixed(1);
+      document.getElementById('rsum-s').style.setProperty('--p',(rt/5*100)+'%');
+      var tt=ag.total_reviews?('Basado en '+ag.total_reviews+(ag.total_reviews===1?' reseña':' reseñas')+' en Google'):'Calificación en Google';
+      document.getElementById('rsum-t').textContent=tt;rs.hidden=false}
     var s=document.getElementById('google-rating-score'),c=document.getElementById('google-rating-count');
     if(s&&ag.rating)s.textContent=Number(ag.rating).toFixed(1);
     if(c&&ag.total_reviews)c.textContent='· '+ag.total_reviews+(ag.total_reviews===1?' reseña':' reseñas');
@@ -1761,8 +1816,7 @@ renderCat();
     // banda al final de la página (visible en todas las pestañas)
     var band=document.getElementById('rband'),tr=document.getElementById('rb-track');
     if(band&&tr){
-      var mk=function(r){var n=Math.max(0,Math.min(5,parseInt(r.rating,10)||5)),st='';for(var i=0;i<5;i++)st+=i<n?'&#9733;':'&#9734;';
-        return '<div class="rb-c"><div class="st">'+st+'</div><p>"'+esc(r.text)+'"</p><div class="au"><div class="av">'+esc(r.initials||(r.author||'?').slice(0,2).toUpperCase())+'</div><div><div class="nm">'+esc(r.author)+'</div><div class="dt">'+esc(r.date)+'</div></div><span class="g">G</span></div></div>'};
+      var mk=function(r){return '<div class="rb-c">'+rcard(r)+'</div>'};
       var cards=data.reviews.map(mk).join('');
       tr.innerHTML=data.reviews.length>=4?cards+cards:cards;
       band.classList.toggle('static',data.reviews.length<4);
